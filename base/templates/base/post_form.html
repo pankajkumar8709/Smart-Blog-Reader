@@ -1,0 +1,16 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+<a  href="{% url 'index' %}"><button style="text-decoration: none;border-radius: 5px;color: black;background-color: bisque;border-color: bisque;">Back to home</button></a>
+  <h2>{{ form.instance.pk|yesno:"Edit Post,New Post" }}</h2>
+
+  <form method="post" enctype="multipart/form-data">  {# 👈 important #}
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+      Save
+    </button>
+    <a href="{% url 'index' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}

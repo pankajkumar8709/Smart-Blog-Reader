@@ -1,0 +1,10 @@
+
+
+### ✅requirements.txt
+For a blog project, the essentials are:  
+
+
+Django>=4.2,<5.0
+Pillow>=9.0.0
+markdown>=3.4.0
+django-crispy-forms>=1.14.0

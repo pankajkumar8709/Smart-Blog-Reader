@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Blog Reader</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Font Awesome CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts for enhanced typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* General Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #212529;
+      background-color: #f8f9fa;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1a1a1a; /* Darker, modern black */
+      border-bottom: 3px solid #007bff; /* Vibrant blue accent */
+      padding: 0.75rem 1.5rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-family: 'Merriweather', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff !important;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      color: #007bff !important;
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #ffffff !important;
+      padding: 0.5rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #007bff !important;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+    }
+
+    .navbar .btn {
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.5rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-light {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #007bff;
+      border-color: #007bff;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .navbar .dropdown-menu {
+      background-color: #1a1a1a;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      margin-top: 0.5rem;
+    }
+
+    .navbar .dropdown-item {
+      font-size: 0.9rem;
+      color: #ffffff;
+      padding: 0.5rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .navbar .dropdown-item:hover {
+      background-color: #007bff;
+      color: #ffffff;
+    }
+
+    .navbar .user-greeting {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin-right: 1rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Messages */
+    .alert {
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .alert-danger {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    /* Cards */
+    .card {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 2rem;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 600;
+      color: #007bff;
+      font-size: 1.5rem;
+    }
+
+    /* Links */
+    a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .navbar-nav {
+        margin-top: 1rem;
+      }
+
+      .navbar .user-greeting {
+        margin-right: 0.5rem;
+      }
+
+      .navbar .btn {
+        width: 100%;
+        text-align: center;
+        margin-top: 0.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar-brand {
+        font-size: 1.25rem;
+      }
+
+      .container {
+        padding: 1rem;
+        margin: 1rem;
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+      }
+
+      .alert {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand ms-3" href="/">Smart Blog Reader</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'index' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'create_post' %}">Create Post</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Explore
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="#">Latest Posts</a></li>
+              <li><a class="dropdown-item" href="#">Trending</a></li>
+              <li><a class="dropdown-item" href="#">Categories</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center me-3">
+          {% if user.is_authenticated %}
+            <span class="user-greeting">{{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">Logout</a>
+          {% else %}
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm me-2">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-outline-light btn-sm">Sign Up</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
