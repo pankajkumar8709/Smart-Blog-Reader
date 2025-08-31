@@ -29,3 +29,4 @@ Users can register, log in, create posts, and interact through comments and like
    ```bash
    git clone https://github.com/your-username/django-blog.git
    cd django-blog
+# Smart-Blog-Reader
